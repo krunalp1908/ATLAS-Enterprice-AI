@@ -57,8 +57,10 @@ def upsert(tenant, records):
 
 @trace("search")
 def search(tenant, vector, groups, owner, limit=5):
-    acl = {'$or': [{'allowed_groups': {'$in': list(groups)}},
-                   {'owner_sub': {'$eq': owner}}]}
+    # Build ACL filter: match if allowed_groups equals any of the user's groups,
+    # or if the document is owned by the current principal.
+    group_filters = [{'allowed_groups': {'$eq': g}} for g in groups]
+    acl = {'$or': group_filters + [{'owner_sub': {'$eq': owner}}]}
     result = index().query(vector=vector, top_k=limit, include_metadata=True,
                            namespace=namespace(tenant), filter=acl)
     return [{'id': m.id, 'score': m.score, 'metadata': m.metadata or {}}
