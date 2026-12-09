@@ -2,7 +2,7 @@ import re
 import uuid
 from pathlib import Path
 from fastapi import FastAPI, Depends, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
@@ -59,6 +59,11 @@ def ready():
         return {'status':'ready'}
     except Exception as exc:
         raise HTTPException(503,'Database unavailable') from exc
+
+
+@app.get('/favicon.ico')
+def favicon():
+    return Response(status_code=204)
 
 
 
