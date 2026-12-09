@@ -159,6 +159,8 @@ jobs:
       - name: Pull and deploy image with rollback
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           S3_BUCKET: ${{ vars.S3_BUCKET }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           PINECONE_API_KEY: ${{ secrets.PINECONE_API_KEY }}
@@ -203,6 +205,8 @@ jobs:
             --publish "${APP_PORT}:8000" \
             --env "AWS_REGION=${AWS_REGION}" \
             --env "AWS_DEFAULT_REGION=${AWS_REGION}" \
+            --env "AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}" \
+            --env "AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}" \
             --env S3_BUCKET \
             --env DATABASE_URL \
             --env PINECONE_API_KEY \
